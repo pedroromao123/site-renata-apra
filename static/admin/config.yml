@@ -16,7 +16,7 @@ backend:
 locale: pt
 site_url: https://renataapra.com.br
 display_url: https://renataapra.com.br
-logo_url: https://renataapra.com.br/favicon.svg
+logo_url: /admin/logo.png
 
 media_folder: static/assets/blog
 public_folder: /assets/blog
