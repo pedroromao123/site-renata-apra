@@ -1,4 +1,0 @@
-Para trocar uma foto, substitua o arquivo mantendo o mesmo nome:
-renata-capa.jpg   capa do site (1200 x 1500 px)
-renata-rosto.jpg  seção Sobre mim (800 x 800 px)
-renata-estudo.jpg topo da página do blog (1600 x 800 px)

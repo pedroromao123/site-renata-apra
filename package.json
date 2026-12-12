@@ -1,0 +1,15 @@
+{
+  "name": "site-renata-apra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "marked": "18.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

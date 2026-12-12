@@ -1,0 +1,60 @@
+# Painel do blog (Decap CMS). Cada texto publicado aqui vira um arquivo em content/posts
+# e a Vercel monta o site de novo em cerca de 1 minuto.
+backend:
+  name: github
+  repo: pedroromao123/site-renata-apra
+  branch: main
+  base_url: https://renataapra.com.br
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Novo texto: {{slug}}"
+    update: "Atualiza texto: {{slug}}"
+    delete: "Remove texto: {{slug}}"
+    uploadMedia: "Envia imagem {{path}}"
+    deleteMedia: "Remove imagem {{path}}"
+
+locale: pt
+site_url: https://renataapra.com.br
+display_url: https://renataapra.com.br
+logo_url: https://renataapra.com.br/favicon.svg
+
+media_folder: static/assets/blog
+public_folder: /assets/blog
+
+collections:
+  - name: posts
+    label: Textos do blog
+    label_singular: Texto
+    description: Escreva aqui os textos que aparecem na página Blog do site.
+    folder: content/posts
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} ({{data}})"
+    sortable_fields: [data, titulo]
+    fields:
+      - label: Título
+        name: titulo
+        widget: string
+      - label: Resumo
+        name: resumo
+        widget: text
+        hint: Uma ou duas frases. Aparece na lista de textos e no Google.
+      - label: Data
+        name: data
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD/MM/YYYY
+        time_format: false
+      - label: Foto de capa
+        name: capa
+        widget: image
+        required: false
+        hint: Opcional. Aparece no topo do texto.
+      - label: Texto
+        name: body
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        modes: [rich_text]
