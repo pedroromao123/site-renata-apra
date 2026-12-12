@@ -20,7 +20,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 
 const SERVICOS = [
   ['avaliacao', 'Avaliação neuropsicológica',
-    'Para crianças a partir de 7 anos, adolescentes, adultos e idosos. A avaliação investiga memória, atenção, linguagem e outras funções cognitivas, e ajuda a entender queixas como esquecimentos frequentes ou dificuldade de concentração e de aprendizagem. Ela termina com uma conversa de devolutiva e a entrega do laudo.',
+    'Para crianças a partir de 7 anos, adolescentes, adultos e idosos. A avaliação investiga memória, atenção, linguagem e outras funções cognitivas. Ela ajuda a entender queixas como esquecimentos frequentes, dificuldade de concentração, de leitura, de cálculo ou nos estudos, dificuldade nas relações sociais e sensibilidade a texturas, sons e cheiros. Ela termina com uma conversa de devolutiva e a entrega do laudo.',
     null],
   ['reabilitacao', 'Reabilitação cognitiva',
     'Exercícios e estratégias para manter ou recuperar a memória, a atenção e outras funções, adaptados à rotina de cada pessoa. Indicada principalmente para idosos e para quem teve alguma perda cognitiva.',
@@ -39,6 +39,18 @@ const ESCOLHAS = {
     titulo: 'Avaliação neuropsicológica',
     texto: 'A avaliação ajuda a entender o que está por trás dos esquecimentos ou da falta de concentração, e se é preciso algum acompanhamento. Atendo crianças a partir de 7 anos, adolescentes, adultos e idosos.',
     msg: 'Olá, Renata. Vi seu site e gostaria de saber mais sobre a avaliação neuropsicológica.',
+  },
+  aprendizagem: {
+    rotulo: 'Tenho dificuldade para ler, fazer contas ou estudar',
+    titulo: 'Avaliação neuropsicológica',
+    texto: 'Dificuldade de leitura, de cálculo ou para acompanhar os estudos pode ter várias causas. A avaliação investiga o que está acontecendo, inclusive se há um transtorno de aprendizagem, como a dislexia. Vale para crianças a partir de 7 anos, adolescentes e adultos.',
+    msg: 'Olá, Renata. Vi seu site e gostaria de saber sobre a avaliação neuropsicológica para dificuldades de leitura, cálculo ou estudo.',
+  },
+  social: {
+    rotulo: 'Tenho dificuldade nas relações ou sou muito sensível a texturas, sons e cheiros',
+    titulo: 'Avaliação neuropsicológica',
+    texto: 'Dificuldade para lidar com outras pessoas, ou um incômodo forte com a textura de alimentos, barulhos e cheiros, também podem ser investigados. A avaliação ajuda a entender como você funciona e se há alguma condição por trás disso.',
+    msg: 'Olá, Renata. Vi seu site e gostaria de saber sobre a avaliação neuropsicológica para dificuldades nas relações ou sensibilidade sensorial.',
   },
   idoso: {
     rotulo: 'Quero ajuda para um familiar idoso',
