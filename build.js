@@ -103,7 +103,9 @@ function lerPosts() {
 }
 
 // ---------- partes comuns ----------
-function head(titulo, desc, rel, canonical) {
+function head(titulo, desc, rel, canonical, imagem = '/assets/og-renata.jpg') {
+  const img = /^https?:/.test(imagem) ? imagem : SITE + imagem;
+  const ogPadrao = imagem === '/assets/og-renata.jpg';
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -116,7 +118,13 @@ function head(titulo, desc, rel, canonical) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="${SITE}/assets/renata-capa.jpg">
+<meta property="og:site_name" content="${NOME}">
+<meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:image" content="${img}">${ogPadrao ? `
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ''}
+<meta property="og:image:alt" content="${esc(NOME)}, psicóloga">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F3B47">
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${rel}assets/literata.woff2" as="font" type="font/woff2" crossorigin>
@@ -295,7 +303,7 @@ ${footer()}
 function paginaPost(p) {
   const rel = '../../';
   const capa = p.capa ? `<img class="artigo__capa" src="${esc(p.capa)}" alt="">` : '';
-  return `${head(p.titulo + ' | ' + NOME, p.resumo, rel, `/blog/${p.slug}/`)}
+  return `${head(p.titulo + ' | ' + NOME, p.resumo, rel, `/blog/${p.slug}/`, p.capa || undefined)}
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 ${header(rel, 'blog')}
